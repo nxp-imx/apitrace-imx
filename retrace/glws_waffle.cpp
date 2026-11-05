@@ -95,6 +95,16 @@ public:
     swapBuffers(void) {
         waffle_window_swap_buffers(window);
     }
+
+    // Added swapBuffersWithDamage to satisfy Drawable interface.
+    // The implementation simply forwards to swapBuffers as damage handling
+    // is not required for the current Waffle backend.
+    void
+    swapBuffersWithDamage(int *rects, int nrects) override {
+        (void)rects; // suppress unused parameter warnings
+        (void)nrects;
+        swapBuffers();
+    }
 };
 
 class WaffleContext : public Context
