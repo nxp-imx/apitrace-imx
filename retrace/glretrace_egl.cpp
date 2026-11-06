@@ -344,6 +344,32 @@ static void retrace_eglMakeCurrent(trace::Call &call) {
     glretrace::makeCurrent(call, new_drawable, new_context);
 }
 
+// Added support for eglSwapInterval to allow disabling the swap interval on EGL backends.
+static void retrace_eglSwapInterval(trace::Call &call) {
+    // The return value indicates success (true) or failure (false).
+    if (!call.ret->toBool()) {
+        return;
+    }
+
+    // Ensure the required EGL functions are available.
+    if (!_getPublicProcAddress("eglGetCurrentDisplay") ||
+        !_getPublicProcAddress("eglSwapInterval")) {
+        retrace::warning(call) << "cannot replay eglSwapInterval on a non-EGL backend\n";
+        return;
+    }
+
+    EGLDisplay display = eglGetCurrentDisplay();
+    if (display == EGL_NO_DISPLAY) {
+        retrace::warning(call) << "cannot replay eglSwapInterval without a current EGL display\n";
+        return;
+    }
+
+    EGLint interval = call.arg(1).toSInt();
+    if (!eglSwapInterval(display, interval)) {
+        retrace::warning(call) << "eglSwapInterval(" << interval << ") failed: "
+                               << std::hex << eglGetError() << std::dec << "\n";
+    }
+}
 
 static void retrace_eglSwapBuffers(trace::Call &call) {
     glws::Drawable *drawable = getDrawable(call.arg(1).toUIntPtr());
@@ -389,7 +415,7 @@ const retrace::Entry glretrace::egl_callbacks[] = {
     //{"eglSurfaceAttrib", &retrace::ignore},
     //{"eglBindTexImage", &retrace::ignore},
     //{"eglReleaseTexImage", &retrace::ignore},
-    {"eglSwapInterval", &retrace::ignore},
+    {"eglSwapInterval", &retrace_eglSwapInterval},
     {"eglCreateContext", &retrace_eglCreateContext},
     {"eglDestroyContext", &retrace_eglDestroyContext},
     {"eglMakeCurrent", &retrace_eglMakeCurrent},
