@@ -2,23 +2,23 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-01-26T02:01:22Z",
+    "created": "2026-11-16T10:07:25Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.26"
+    "licenseListVersion": "3.28"
   },
-  "name": "apitrace-imx-LF_6.18.2_1.0.0",
+  "name": "apitrace-imx-lf-6.18.54-2.2.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/0bc92914-b13d-4f3b-92ae-c1fc913516d8",
+  "documentNamespace": "https://nxp.com/spdx/346d51ab-2c04-48c3-9a83-49b56446e86d",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8",
+      "SPDXID": "SPDXRef-package-346d51ab-2c04-48c3-9a83-49b56446e86d",
       "name": "apitrace-imx",
-      "versionInfo": "LF_6.18.2_1.0.0",
-      "licenseConcluded": "(MIT)",
-      "licenseDeclared": "(MIT)",
-      "downloadLocation": "https://github.com/nxp-imx/apitrace-imx -b lf-6.18.2-1.0.0",
+      "versionInfo": "lf-6.18.54-2.2.0",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "https://github.com/nxp-imx/apitrace-imx -b lf-6.18.54-2.2.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -27,49 +27,14 @@
     {
       "SPDXID": "SPDXRef-package-ec908954-838d-41ca-9ac9-cb4f3aec63e9",
       "name": "apitrace",
-      "versionInfo": "12.0",
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "homepage": "https://github.com/apitrace/apitrace",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: apitrace",
-      "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "740753e9-d5ab-4c7f-be58-84b54c83b308",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:github/apitrace/apitrace@12.0",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false
-    },
-    {
-      "SPDXID": "SPDXRef-package-654c9eea-e02c-47a5-a551-170f0d92f49a",
-      "name": "apitrace",
       "versionInfo": "13.0",
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
       "homepage": "https://github.com/apitrace/apitrace",
       "downloadLocation": "NOASSERTION",
-      "originator": "Organization: opensuse",
+      "originator": "Organization: unknown",
       "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "33718237-7b8f-4565-b9c6-73ff22ed94cc",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:rpm/opensuse/apitrace@13.0-1.2?arch=armv7hl",
-          "referenceType": "purl"
-        }
-      ],
+      "externalRefs": [],
       "filesAnalyzed": false
     },
     {
@@ -89,26 +54,16 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8"
+      "relatedSpdxElement": "SPDXRef-package-346d51ab-2c04-48c3-9a83-49b56446e86d"
     },
     {
-      "spdxElementId": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8",
-      "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-654c9eea-e02c-47a5-a551-170f0d92f49a"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8",
+      "spdxElementId": "SPDXRef-package-346d51ab-2c04-48c3-9a83-49b56446e86d",
       "relationshipType": "DYNAMIC_LINK",
       "relatedSpdxElement": "SPDXRef-package-ebe131bd-8cd6-4bf5-9251-a7fff01d88f2"
     },
     {
-      "spdxElementId": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8",
+      "spdxElementId": "SPDXRef-package-346d51ab-2c04-48c3-9a83-49b56446e86d",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-ec908954-838d-41ca-9ac9-cb4f3aec63e9"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-0bc92914-b13d-4f3b-92ae-c1fc913516d8",
-      "relationshipType": "DYNAMIC_LINK",
       "relatedSpdxElement": "SPDXRef-package-ec908954-838d-41ca-9ac9-cb4f3aec63e9"
     }
   ]
